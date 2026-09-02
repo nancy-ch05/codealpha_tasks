@@ -1,7 +1,7 @@
 import pandas as pd
-from flask import Flask,render_template,request
+from flask import Flask,render_template,request,redirect,url_for
 from predict import predict_heart_disease
-from database.db import save_prediction, get_predictions,get_predictions_by_id
+from database.db import save_prediction, get_predictions,get_predictions_by_id,delete_prediction
 from explain import explain_prediction
 
 
@@ -22,6 +22,37 @@ def history():
      return render_template(
           "history.html",
           predictions=predictions
+     )
+
+
+
+@app.route("/delete/<int:prediction_id>")
+def delete_prediction_route(prediction_id):
+
+     delete_prediction(prediction_id)
+     return redirect(url_for("history"))
+
+
+
+@app.route("/dashboard")
+def dashboard():
+
+     predictions = get_predictions()
+
+     heart_disease_count = sum(
+          1 for prediction in predictions
+          if prediction[14]==1
+     )
+     no_heart_disease_count = sum(
+               1 for prediction in predictions
+               if prediction[14]==0
+          )
+
+     return render_template(
+          "dashboard.html",
+          predictions=predictions,
+          heart_disease_count=heart_disease_count,
+          no_heart_disease_count=no_heart_disease_count
      )
 
 @app.route("/history/<int:prediction_id>")

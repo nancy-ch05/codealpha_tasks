@@ -83,3 +83,16 @@ if __name__ =="__main__":
     for prediction in predictions:
         print(prediction)
     print("✅ Database and table created successfully!")
+
+
+def delete_prediction(prediction_id):
+    connection =sqlite3.connect(DATABASE)
+    cursor=connection.cursor()
+
+    cursor.execute(
+        "Delete From predictions where id=?",
+        (prediction_id,)
+    )
+
+    connection.commit()
+    connection.close()
