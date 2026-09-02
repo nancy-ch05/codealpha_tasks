@@ -1,11 +1,47 @@
+import pandas as pd
 from flask import Flask,render_template,request
 from predict import predict_heart_disease
+from database.db import save_prediction, get_predictions,get_predictions_by_id
+from explain import explain_prediction
+
 
 app = Flask(__name__)# makes an application that shows this file is main
+
+feature_importance=pd.read_csv(
+     "models/feature_importance.csv"
+)
 
 @app.route("/") #this shows that when the link opens it will show the home function
 def home():
     return render_template("index.html")
+
+@app.route("/history")
+def history():
+     predictions=get_predictions()
+
+     return render_template(
+          "history.html",
+          predictions=predictions
+     )
+
+@app.route("/history/<int:prediction_id>")
+def prediction_details(prediction_id):
+     prediction=get_predictions_by_id(prediction_id)
+
+     if prediction is None:
+          return "Prediction not found",404
+
+     patient_data=prediction[1:14]
+
+     lime_explanation =  explain_prediction(patient_data)
+
+
+     return render_template(
+          "details.html",
+          prediction=prediction,
+          feature_importance=feature_importance.to_dict("records"),
+          lime_explanation=lime_explanation
+     )
 
 @app.route("/predict",methods=["POST"])
 def predict():
@@ -24,6 +60,79 @@ def predict():
     ca=float(request.form["ca"])
     thal=float(request.form["thal"])
 
+
+    if age<1 or age> 120:
+        return render_template(
+            "index.html",
+            error="Please enter a valid age between 1 and 120"
+        )
+    if trestbps<80 or trestbps>230:
+            return render_template(
+                "index.html",
+                error="Please enter a valid resting blood pressure between 80 and 230"
+            )
+    if chol<100 or chol> 600:
+            return render_template(
+                "index.html",
+                error="Please enter a valid cholesterol value between 100 and 600"
+            )
+    if cp < 1 or cp > 4:
+         return render_template(
+        "index.html",
+        error="Please enter a valid chest pain type between 1 and 4"
+    )
+    if fbs not in [0, 1]:
+         return render_template(
+        "index.html",
+        error="Invalid fasting blood sugar value"
+    )
+
+    if restecg < 0 or restecg > 2:
+         return render_template(
+        "index.html",
+        error="Please enter a valid resting ECG value between 0 and 2"
+    )
+
+    if thalach < 71 or thalach > 202:
+          return render_template(
+        "index.html",
+        error="Please enter a valid maximum heart rate between 71 and 202"
+    )
+
+    if exang not in [0, 1]:
+        return render_template(
+        "index.html",
+        error="Invalid exercise-induced angina value"
+    )
+
+    if oldpeak < 0 or oldpeak > 6.2:
+        return render_template(
+        "index.html",
+        error="Please enter a valid Oldpeak value between 0 and 6.2"
+    )
+
+    if slope < 1 or slope > 3:
+         return render_template(
+        "index.html",
+        error="Please enter a valid slope value between 1 and 3"
+    )
+
+    if ca < 0 or ca > 3:
+        return render_template(
+        "index.html",
+        error="Please enter a valid number of major vessels between 0 and 3"
+    )
+
+    if thal not in [3, 6, 7]:
+        return render_template(
+        "index.html",
+        error="Invalid Thal value"
+    )
+    if sex not in [0, 1]:
+         return render_template(
+        "index.html",
+        error="Invalid sex value"
+    )
 
     print(age)
     print(sex)
@@ -61,6 +170,22 @@ def predict():
         prediction= "✅ No Heart Disease Detected"
         prediction_class="success"
 
+    save_prediction(
+    age,
+    sex,
+    cp,
+    trestbps,
+    chol,
+    fbs,
+    restecg,
+    thalach,
+    exang,
+    oldpeak,
+    slope,
+    ca,
+    thal,
+    result
+)
     
     return render_template("index.html", prediction=prediction,prediction_class=prediction_class)
 

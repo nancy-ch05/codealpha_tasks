@@ -1,12 +1,15 @@
 import pandas as pd
 import numpy as np
-from sklearn.model_selection import train_test_split
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split,cross_val_score
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score,classification_report,confusion_matrix
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 import joblib
+from sklearn.inspection import permutation_importance 
 
 
 columns = [
@@ -109,6 +112,47 @@ print(confusion_matrix(y_test,svm_pred))
 
 print("SVM Classification report:")
 print(classification_report(y_test,svm_pred))
+
+perm_result=permutation_importance(
+    svm_model,
+    X_test,
+    y_test,
+    n_repeats=10,# times shuffle
+    random_state=100,
+    scoring="accuracy"
+)
+
+feature_importance=pd.DataFrame({
+    "Feature":X.columns,
+    "Importance":perm_result.importances_mean
+})
+
+feature_importance=feature_importance.sort_values(
+    by="Importance",
+    ascending=False
+)
+
+print("\nPermutation Importance:")
+print(feature_importance)
+
+feature_importance.to_csv(
+    "models/feature_importance.csv",
+    index=False
+)
+
+plt.figure(figsize=(10,6))
+
+plt.bar(
+    feature_importance["Feature"],
+    feature_importance["Importance"]
+)
+plt.xlabel("Features")
+plt.ylabel("Permutation Importance")
+plt.title("SVM Permutation Feature Importance")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.savefig("visualizations/feature_importance.png")
+plt.show()
 
 #now saving the trained model
 

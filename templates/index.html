@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heaart Disease Prediction App</title>
+    <title>Heart Disease Prediction App</title>
     <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
 </head>
 <body>
@@ -14,68 +14,187 @@
     <p>Predict the risk of heart disease using Machine Learning</p>
     </div>
     <form action="/predict" method="POST">
-
+<!-- ranges dataset/domain knowledge aur input validation ke basis par choose ki gayi hain, not because they represent "healthy" values. -->
         <label>Age:</label><br>
-        <input type="number" name="age"><br><br>
+        <input type="number" name="age" min="1" max="120" required><br><br>
 
         <label>Sex:</label><br>
         <input type="radio" id="male" name="sex" value="1" required>
         <label for="male">Male</label>
 
-        <input type="radio" id="female" name="sex" value="0">
+        <input type="radio" id="female" name="sex" value="0" >
         <label for="female">Female</label><br><br>
 
-        <label>Chest Pain Type:</label><br>
-        <input type="number" name="cp" min="1" max="4" required><br><br>
+        <label>Chest Pain Type:
+            <span class="tooltip">
+                 ⓘ
+                 <span class="tooltip-text">
+                     Select the type of chest pain based on the medical assessment.
+                  </span>
+    </span>
+        </label><br>
 
-        <label>Resting Blood Pressure:</label><br>
-        <input type="number" name="trestbps"><br><br>
+        <select name="cp" required>
+            <option value="" disabled selected>Select Chest Pain Type</option>
+            <option value="1">Typical Angina</option>
+            <option value="2">Atypical Angina</option>
+            <option value="3">Non-anginal Pain</option>
+            <option value="4">Asymptomatic</option>
+        </select><br><br>
 
-        <label>cholestrol:</label><br>
-        <input type="number" name="chol"><br><br>
+        <label>Resting Blood Pressure:
+            <span class="tooltip">
+                  ⓘ
+                 <span class="tooltip-text">
+                  Blood pressure measured while the body is at rest, in mm Hg.
+                  </span>
+             </span>
+        </label><br>
+        <input type="number" name="trestbps" min="80" max="230" required><br><br>
 
-        <label>Fasting Blood sugar:</label><br>
-        <input type="radio" id="true" name="fbs" value="1" required>
+        <label>Cholesterol:
+            <span class="tooltip">
+                  ⓘ
+                 <span class="tooltip-text">
+                       Serum cholesterol level from the medical report, measured in mg/dL.
+                 </span>
+            </span>
+        </label><br>
+       
+        <input type="number" name="chol" min="100" max="600" required><br><br>
+
+        <label>Fasting Blood sugar:
+            <span class="tooltip">
+                 ⓘ
+                 <span class="tooltip-text">
+                    Select Yes if fasting blood sugar is greater than 120 mg/dL.
+                  </span>
+            </span>
+        </label><br>
+        
+        <input type="radio" id="fbs-true" name="fbs" value="1" required>
         <label for="true">True</label>
 
-        <input type="radio" id="false" name="fbs" value="0">
+        <input type="radio" id="fbs-false" name="fbs" value="0">
         <label for="false">False</label><br><br>
 
-        <label>Resting ECG:</label><br>
-        <input type="number" name="restecg" min="0" max="1" required><br><br>
+        <label>Resting ECG:
+            <span class="tooltip">
+                  ⓘ
+                <span class="tooltip-text">
+                    Select the resting electrocardiogram result from the medical report.
+                </span>
+            </span>
+        </label><br>
 
-        <label>Maximum Heart Rate:</label><br>
-        <input type="number" name="thalach"><br><br>
+        <select name="restecg" required>
+            <option value="" disabled selected>Select Resting ECG Result</option>
+            <option value="0">Normal</option>
+            <option value="1">ST-T Wave Abnormality</option>
+            <option value="2">Left Ventricular Hypertrophy</option>
+        </select><br><br>
 
-        <label>Exercise Induced Angina:</label><br>
-        <input type="radio" id="true" name="exang" value="1" required>
+        <label>Maximum Heart Rate:
+            <span class="tooltip">
+                ⓘ
+                <span class="tooltip-text">
+                    The maximum heart rate achieved during the medical test.
+                </span>
+            </span>
+        </label><br>
+        <input type="number" name="thalach" min="71" max="202" required><br><br>
+
+        <label>Exercise Induced Angina:
+            <span class="tooltip">
+                ⓘ
+                <span class="tooltip-text">
+                    Select Yes if chest pain occurs during physical exercise.
+                </span>
+            </span>
+        </label><br>
+        <input type="radio" id="exang-true" name="exang" value="1" required>
         <label for="true">Yes</label>
 
-        <input type="radio" id="false" name="exang" value="0">
+        <input type="radio" id="exang-false" name="exang" value="0">
         <label for="false">No</label><br><br>
 
-        <label>Oldpeak:</label><br>
-        <input type="number" name="oldpeak"><br><br>
+        <label>Oldpeak:
+            <span class="tooltip">
+                ⓘ
+                 <span class="tooltip-text">
+                      ST depression measured during exercise compared to rest.
+                </span>
+             </span>
+        </label><br>
+        <input type="number" name="oldpeak" min="0.0" max="6.2" step="0.1" required><br><br>
 
-        <label>Slope:</label><br>
-        <input type="number" name="slope" min="0" max="3" required><br><br>
+        <label>Slope:
+            <span class="tooltip">
+            ⓘ
+            <span class="tooltip-text">
+                Slope of the peak exercise ST segment from the medical report.
+            </span>
+        </span>
+        </label><br>
 
-        <label>Number of Major Blood Vesseles:</label><br>
-        <input type="number" name="ca"><br><br>
+        <select name="slope" required>
+            <option value="" disabled selected>Select Slope Type</option>
+            <option value="1">Upsloping</option>
+            <option value="2">Flat</option>
+            <option value="3">Downsloping</option>
+        </select><br><br>
 
-        <label>Thal:</label><br>
+        <label>Number of Major Vessels:
+            <span class="tooltip">
+            ⓘ
+            <span class="tooltip-text">
+                Number of major blood vessels identified during the medical examination.
+            </span>
+        </span>
+        </label><br>
+
+        <select name="ca" required>
+            <option value="" disabled selected>Select Number of Vessels</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </select><br><br>
+
+        <label>Thal:
+            <span class="tooltip">
+            ⓘ
+            <span class="tooltip-text">
+                Select the thalassemia test result from the medical report.
+            </span>
+        </span>
+        </label><br>
+        
         <select name="thal" required>
         <option value="" disabled selected>Select Thal Type</option>
-        <option value="3">2 = Normal</option>
+        <option value="3">3 = Normal</option>
         <option value="6">6 = Fixed Defect</option>
     <option value="7">7 = Reversible Defect</option>
 </select><br><br>
 
         <button type="submit">Predict</button>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
     </form>
 
     {% if prediction %}
-        <h2 class="{{prediction_class}}">{{prediction}}</h2>
+        <div class="result-card {{prediction_class}}">
+            <h2>Prediction Result</h2>
+            <div class="prediction-status">
+                {{prediction}}
+            </div>
+
+
+            <p><strong>Model Used:</strong>Support Vector Machine (SVM)</p>
+            <p><strong>Model Accuracy:</strong>90%</p>
+        </div>      
     {% endif %}
     </div>
     <footer>

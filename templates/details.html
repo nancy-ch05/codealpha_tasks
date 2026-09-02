@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container details-container">
+
+    <div class="header">
+        🔍
+        <h1>Prediction Details</h1>
+        <p>Complete information for prediction #{{ prediction[0] }}</p>
+    </div>
+
+
+    <!-- Prediction Result -->
+
+    <div class="details-result">
+
+        {% if prediction[14] == 1 %}
+
+            <h2 class="history-danger">
+                🩺 Heart Disease Detected
+            </h2>
+
+        {% else %}
+
+            <h2 class="history-success">
+                ✅ No Heart Disease Detected
+            </h2>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Patient Information -->
+
+    <div class="details-card">
+
+        <h2>Patient Information</h2>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <strong>Age</strong>
+                <span>{{ prediction[1] }} years</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Sex</strong>
+
+                <span>
+                    {% if prediction[2] == 1 %}
+                        Male
+                    {% else %}
+                        Female
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Chest Pain Type</strong>
+                <span>{{ prediction[3] }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Resting Blood Pressure</strong>
+                <span>{{ prediction[4] }} mmHg</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Cholesterol</strong>
+                <span>{{ prediction[5] }} mg/dL</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Fasting Blood Sugar</strong>
+
+                <span>
+                    {% if prediction[6] == 1 %}
+                        High
+                    {% else %}
+                        Normal
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Resting ECG</strong>
+                <span>{{ prediction[7] }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Maximum Heart Rate</strong>
+                <span>{{ prediction[8] }} bpm</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Exercise Induced Angina</strong>
+
+                <span>
+                    {% if prediction[9] == 1 %}
+                        Yes
+                    {% else %}
+                        No
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Oldpeak</strong>
+                <span>{{ prediction[10] }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Slope</strong>
+                <span>{{ prediction[11] }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Major Vessels</strong>
+                <span>{{ prediction[12] }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Thal</strong>
+                <span>{{ prediction[13] }}</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Date & Time</strong>
+                <span>{{ prediction[15] }}</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+<!-- XAI / Feature Importance -->
+
+<div class="details-card xai-card">
+
+    <h2>Why did the model make this prediction?</h2>
+
+    <p class="xai-description">
+        These features had the greatest influence on the SVM model
+        based on permutation importance.
+    </p>
+
+    <div class="xai-list">
+
+        {% for feature in feature_importance %}
+
+        <div class="xai-item">
+
+            <div class="xai-feature">
+
+                <strong>
+                    {{ feature["Feature"] }}
+                </strong>
+
+                <span>
+                    {{ "%.4f"|format(feature["Importance"]) }}
+                </span>
+
+            </div>
+
+            <div class="xai-bar">
+
+                <div class="xai-bar-fill" style=" width: {{ ((feature['Importance'] / feature_importance[0]['Importance']) * 100)|abs }}%; ">
+                     </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- Individual LIME Explanation -->
+<div class="details-card lime-card">
+
+    <h2>🔍 Why did the model make this prediction?</h2>
+
+    <p class="xai-description">
+        LIME explains which factors influenced this specific patient's prediction.
+    </p>
+
+    <div class="lime-legend">
+        <span>🟢 Supports the prediction</span>
+        <span>🔴 Pushes toward the opposite prediction</span>
+    </div>
+
+    <div class="lime-list">
+
+        {% for item in lime_explanation %}
+
+        <div class="lime-item">
+
+            <div class="lime-feature">
+                <strong>{{ item["feature"] }}</strong>
+                <span>{{ "%.4f"|format(item["weight"]) }}</span>
+            </div>
+
+            <div class="lime-bar">
+                <div
+                    class="lime-bar-fill
+                    {% if item['weight'] > 0 %}
+                        lime-positive
+                    {% else %}
+                        lime-negative
+                    {% endif %}"
+                    style="width: {{ (item['weight']|abs / 0.15 * 100)|round }}%;">
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <p class="lime-note">
+        Note: These values represent LIME explanation weights, not medical
+        risk percentages.
+    </p>
+
+</div>
+
+
+
+    <!-- Buttons -->
+
+    <div class="details-actions">
+
+        <a href="/history" class="back-button">
+            ← Back to History
+        </a>
+
+        <a href="/" class="back-button">
+            ← New Prediction
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+

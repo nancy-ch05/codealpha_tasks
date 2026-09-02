@@ -108,3 +108,343 @@ footer{
     border-radius:8px;
     font-size:14px;
 }
+.result-card{
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    background-color: white;
+    box-shadow: 0 4px 15px rgba(0, 0,0,0.2);
+}
+
+.result-card h2{
+    margin-bottom: 15px;
+}
+
+.prediction-status{
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+.result-card.danger{
+    border-left: 6px solid #c0392b;
+}
+.result-card.success{
+    border-left: 6px solid #27ae60;
+}
+.tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    margin-left: 5px;
+    font-size: 14px;
+}
+
+.tooltip-text {
+    visibility: hidden;
+    width: 220px;
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 8px;
+    border-radius: 6px;
+
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.tooltip:hover .tooltip-text {
+    visibility: visible;
+}
+/* Prediction History */
+
+.history-container {
+    max-width: 1100px;
+}
+
+.history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.history-table th,
+.history-table td {
+    padding: 14px 16px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.history-table th {
+    font-weight: bold;
+}
+
+.history-table tr:hover {
+    background-color: #f5f5f5;
+}
+
+.history-success {
+    font-weight: bold;
+}
+
+.history-danger {
+    font-weight: bold;
+}
+
+.no-history {
+    text-align: center;
+    margin: 30px;
+    font-size: 18px;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* ============================= */
+/* Prediction Details Page */
+/* ============================= */
+
+.details-container {
+    max-width: 1000px;
+}
+
+.details-result {
+    text-align: center;
+    margin: 25px 0;
+    padding: 18px;
+    border-radius: 10px;
+    background-color: white;
+}
+
+.details-result h2 {
+    margin: 0;
+}
+
+
+/* Details Card */
+
+.details-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.details-card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+/* Grid */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+
+/* Individual Information */
+
+.detail-item {
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #f5f5f5;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.detail-item strong {
+    margin-right: 15px;
+}
+
+.detail-item span {
+    text-align: right;
+}
+
+
+/* Buttons */
+
+.details-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .detail-item span {
+        text-align: left;
+    }
+
+}
+
+
+/* ============================= */
+/* XAI Feature Importance */
+/* ============================= */
+
+.xai-card {
+    margin-top: 25px;
+}
+
+.xai-description {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #666;
+}
+
+.xai-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.xai-item {
+    width: 100%;
+}
+
+.xai-feature {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+}
+
+.xai-feature strong {
+    font-size: 15px;
+}
+
+.xai-feature span {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Background of bar */
+
+.xai-bar {
+    width: 100%;
+    height: 12px;
+    background-color: #e5e5e5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Actual progress */
+
+.xai-bar-fill {
+    height: 100%;
+    min-width: 3px;
+    background-color: #774d2d;
+    border-radius: 10px;
+}
+
+/* Individual LIME Explanation */
+
+.lime-card {
+    margin-top: 25px;
+}
+
+.lime-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.lime-item {
+    width: 100%;
+}
+
+.lime-feature {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+}
+
+.lime-feature strong {
+    font-size: 15px;
+}
+
+.lime-feature span {
+    font-size: 14px;
+    color: #666;
+}
+
+.lime-bar {
+    width: 100%;
+    height: 12px;
+    background-color: #e5e5e5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.lime-bar-fill {
+    height: 100%;
+    min-width: 3px;
+    border-radius: 10px;
+}
+
+.lime-positive {
+    background-color: #c0392b;
+}
+
+.lime-negative {
+    background-color: #27ae60;
+}
+
+/* LIME Legend */
+
+.lime-legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 15px 0 25px;
+    font-size: 14px;
+    color: #555;
+}
+
+.lime-note {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    font-style: italic;
+}
